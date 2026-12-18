@@ -50,3 +50,13 @@ module "security" {
   create_vault         = var.create_vault
   freeform_tags        = var.freeform_tags
 }
+
+# 5. Hard Free-Tier Boundary (OCI Quotas blocking paid compute, DBs, OKE, Load Balancers)
+module "quotas" {
+  source = "./modules/quotas"
+
+  tenancy_ocid            = local.tenancy_ocid
+  name_prefix             = var.name_prefix
+  enable_free_tier_quotas = true
+  freeform_tags           = var.freeform_tags
+}

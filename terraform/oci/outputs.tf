@@ -27,3 +27,8 @@ output "vault_id" {
   value       = module.security.vault_id
   description = "OCID of the baseline OCI Vault."
 }
+
+output "quota_id" {
+  value       = module.quotas.quota_id
+  description = "OCID of the Always Free hard-boundary quota."
+}
