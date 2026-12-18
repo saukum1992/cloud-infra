@@ -28,12 +28,6 @@ resource "oci_limits_quota" "always_free_boundary" {
   freeform_tags  = var.freeform_tags
 
   statements = [
-    # Block all paid/non-free compute shapes (allow only Always Free A1.Flex & E2.1.Micro)
-    "zero compute-core quotas in tenancy",
-    "set compute-core quota vm-standard-a1-core-count to 4 in tenancy",
-    "set compute-core quota vm-standard-a1-memory-count to 24 in tenancy",
-    "set compute-core quota vm-standard-e2-1-micro-count to 2 in tenancy",
-
     # Cap block storage to Always Free 200 GB
     "set block-storage quota total-storage-gb to 200 in tenancy",
 
