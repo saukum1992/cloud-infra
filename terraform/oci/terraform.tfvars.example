@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (gitignored) and fill in your OCI OCIDs & alert email.
+compartment_ocid      = "ocid1.tenancy.oc1..aaaaaaa..."
+name_prefix           = "free-infra"
+alert_email           = "you@example.com"
+monthly_budget_amount = 1
+create_vault          = true

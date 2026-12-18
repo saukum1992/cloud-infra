@@ -1,0 +1,8 @@
+# Copy to backend.hcl (gitignored) and run:
+#   terraform -chdir=terraform/oci init -reconfigure -backend-config=backend.hcl
+bucket              = "resources-tfstate"
+namespace           = "<your-oci-objectstorage-namespace>"
+key                 = "cloud-infra/oci/terraform.tfstate"
+region              = "ap-mumbai-1"
+auth                = "ApiKey"
+config_file_profile = "DEFAULT"
