@@ -11,7 +11,7 @@ Centralized **Always Free / Zero-Cost** cloud infrastructure modules for **loggi
   - `monitoring` — Operational alerts, notifications, and compute alarms
   - `billing` — Hard budget guardrails (e.g., \$1/₹1 monthly alert thresholds)
   - `security` — IAM dynamic groups, least-privilege policies, and Vault/KMS secret management
-- **Application repos (`n8n-oci`, `openclaw-oci`, `telegram-watch-agent`, `zerodha-trading-agent`):** Keep only **compute**, **network**, and **storage/backup** modules specific to each workload, and reference `cloud-infra` for logging, monitoring, billing, and security.
+- **Application repos (`n8n-oci`, `openclaw-oci`, `telegram-watch-agent`, `zerodha-trading-agent`):** Keep only **compute**, **network**, and **storage/backup** modules specific to each workload. They **do not** reference `cloud-infra` modules directly; instead, `cloud-infra` provisions the baseline (IAM permissions, Vault, logging, monitoring, billing) first, and application repos consume those provisioned resources/permissions.
 
 ## Repository Layout
 
@@ -32,17 +32,5 @@ cloud-infra/
 
 ## Setup & Usage
 
-1. Clone `cloud-infra` alongside your application repositories (e.g. `C:\Users\sauku\VSCode\cloud-infra`).
-2. In your application's `terraform/oci/main.tf`, reference the centralized modules:
-   ```hcl
-   module "security" {
-     source = "../../../cloud-infra/providers/oci/modules/security"
-     # ...
-   }
-
-   module "monitoring" {
-     source = "../../../cloud-infra/providers/oci/modules/monitoring"
-     # ...
-   }
-   ```
-3. Run `terraform init` and `terraform validate` in the application repo.
+1. Provision the baseline from `cloud-infra/providers/<provider>/` first so IAM permissions, Vault, logging, monitoring, and billing guardrails are in place.
+2. Deploy application repositories (`n8n-oci`, `openclaw-oci`, `telegram-watch-agent`, `zerodha-trading-agent`) independently—they only manage compute, network, and storage/backup, and use the permissions/resources provisioned by `cloud-infra`.
