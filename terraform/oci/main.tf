@@ -48,6 +48,17 @@ module "security" {
   name_prefix          = var.name_prefix
   enable_vault_secrets = true
   create_vault         = var.create_vault
+  vault_secrets = {
+    git-token = {
+      description = "Shared GitHub token for repo cloning."
+    }
+    zerodha-tailscale-auth-key = {
+      description = "Tailscale auth key for Zerodha trading VM."
+    }
+    zerodha-env = {
+      description = "Application .env secrets for Zerodha trading VM."
+    }
+  }
   freeform_tags        = var.freeform_tags
 }
 
