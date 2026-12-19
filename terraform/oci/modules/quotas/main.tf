@@ -30,7 +30,7 @@ resource "oci_limits_quota" "always_free_boundary" {
   statements = [
     # Block all paid compute shapes (allow only Always Free E2.1.Micro and A1.Flex)
     "zero compute-core quotas in tenancy",
-    "unset compute-core quota 'standard-e2-micro-core-count' in tenancy",
+    "set compute-core quota 'standard-e2-micro-core-count' to 2 in tenancy",
     "set compute-core quota 'standard-a1-core-count' to 2 in tenancy",
     "set compute-core quota 'standard-a1-core-regional-count' to 2 in tenancy",
 
