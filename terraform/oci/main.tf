@@ -52,6 +52,12 @@ module "security" {
     git-token = {
       description = "Shared GitHub token for repo cloning."
     }
+    free-zerodha-tailscale-auth-key = {
+      description = "Tailscale auth key for Zerodha trading VM."
+    }
+    free-zerodha-env = {
+      description = "Application .env secrets for Zerodha trading VM."
+    }
   }
   freeform_tags        = var.freeform_tags
 }
