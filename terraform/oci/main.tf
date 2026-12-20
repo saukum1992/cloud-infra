@@ -58,6 +58,30 @@ module "security" {
     free-zerodha-env = {
       description = "Application .env secrets for Zerodha trading VM."
     }
+    free-n8n-scraper-api-key = {
+      description = "ScraperAPI key for n8n."
+    }
+    free-n8n-tailscale-auth-key = {
+      description = "Tailscale auth key for n8n."
+    }
+    free-n8n-serpapi-key = {
+      description = "SerpAPI key for n8n."
+    }
+    free-watch-agent-tailscale-auth-key = {
+      description = "Tailscale auth key for telegram-watch-agent."
+    }
+    free-watch-agent-env = {
+      description = "Application .env secrets for telegram-watch-agent."
+    }
+    free-openclaw-llm-api-key = {
+      description = "LLM API key for openclaw."
+    }
+    free-openclaw-tailscale-auth-key = {
+      description = "Tailscale auth key for openclaw."
+    }
+    free-openclaw-telegram-bot-token = {
+      description = "Telegram bot token for openclaw."
+    }
   }
   freeform_tags        = var.freeform_tags
 }
