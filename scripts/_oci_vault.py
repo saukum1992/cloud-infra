@@ -7,8 +7,11 @@ import base64
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import oci
+
+DEFAULT_TF_DIR = str(Path(__file__).resolve().parent.parent / "terraform" / "oci")
 
 
 def get_secret_ocid_from_terraform(tf_dir: str, secret_key: str) -> str:
@@ -65,8 +68,8 @@ def add_common_args(parser) -> None:
     )
     parser.add_argument(
         "--tf-dir",
-        default="terraform/oci",
-        help="Path to Terraform OCI directory (default: terraform/oci).",
+        default=DEFAULT_TF_DIR,
+        help=f"Path to Terraform OCI directory (default: {DEFAULT_TF_DIR}).",
     )
     parser.add_argument(
         "--profile",
