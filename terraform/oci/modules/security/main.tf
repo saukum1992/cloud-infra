@@ -59,7 +59,7 @@ variable "freeform_tags" {
 }
 
 locals {
-  matching_rule = var.dynamic_group_matching_rule != "" ? var.dynamic_group_matching_rule : "ALL {instance.compartment.id = '${var.compartment_ocid}'}"
+  matching_rule      = var.dynamic_group_matching_rule != "" ? var.dynamic_group_matching_rule : "ALL {instance.compartment.id = '${var.compartment_ocid}'}"
   effective_vault_id = var.create_vault ? oci_kms_vault.main[0].id : var.vault_id
   effective_key_id   = var.create_vault ? oci_kms_key.main[0].id : var.kms_key_id
 }

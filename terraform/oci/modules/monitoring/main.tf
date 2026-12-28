@@ -68,17 +68,17 @@ resource "oci_ons_subscription" "email" {
 }
 
 resource "oci_monitoring_alarm" "high_cpu" {
-  count               = local.alerts_enabled ? 1 : 0
-  compartment_id      = var.compartment_ocid
-  display_name        = "${var.name_prefix}-high-cpu"
-  destinations        = [oci_ons_notification_topic.alerts[0].id]
-  is_enabled          = true
+  count                 = local.alerts_enabled ? 1 : 0
+  compartment_id        = var.compartment_ocid
+  display_name          = "${var.name_prefix}-high-cpu"
+  destinations          = [oci_ons_notification_topic.alerts[0].id]
+  is_enabled            = true
   metric_compartment_id = var.compartment_ocid
-  namespace           = "oci_computeagent"
-  query               = "CpuUtilization[5m].mean() > 90"
-  severity            = "WARNING"
-  pending_duration    = "PT10M"
-  freeform_tags       = var.freeform_tags
+  namespace             = "oci_computeagent"
+  query                 = "CpuUtilization[5m].mean() > 90"
+  severity              = "WARNING"
+  pending_duration      = "PT10M"
+  freeform_tags         = var.freeform_tags
 }
 
 resource "oci_budget_budget" "cost_guard" {
