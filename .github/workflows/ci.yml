@@ -76,3 +76,23 @@ jobs:
               raise SystemExit("ERROR: security module must keep ignore_changes = [secret_content] on vault secrets.")
           print("OK: ignore_changes = [secret_content] present in security module.")
           PY
+
+      - name: Enforce Always Free OCI compute shapes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          allowed = {"VM.Standard.E2.1.Micro", "VM.Standard.A1.Flex"}
+          pattern = re.compile(r'shape\s*=\s*"(VM\.[^"]+)"')
+          violations = []
+          for tf in Path("terraform").rglob("*.tf"):
+              for lineno, line in enumerate(tf.read_text(encoding="utf-8").splitlines(), 1):
+                  for m in pattern.finditer(line):
+                      if m.group(1) not in allowed:
+                          violations.append(f"{tf}:{lineno}: {m.group(1)}")
+          if violations:
+              raise SystemExit("ERROR: Non-Always-Free OCI shape(s) found:\n" + "\n".join(violations))
+          print("OK: Only Always Free OCI compute shapes referenced.")
+          PY
