@@ -1,0 +1,11 @@
+# Default owner for all infrastructure, platform policies, and workflows
+* @saukum1992
+
+# Critical Always Free guardrails, IAM/Vault security, and secret scripts
+/AGENTS.md @saukum1992
+/terraform/ @saukum1992
+/scripts/ @saukum1992
+/.github/ @saukum1992
+/SECURITY.md @saukum1992
+/CONTRIBUTING.md @saukum1992
+/.pre-commit-config.yaml @saukum1992

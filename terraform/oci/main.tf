@@ -86,7 +86,7 @@ module "security" {
       description = "Telegram bot token for openclaw."
     }
   }
-  freeform_tags        = var.freeform_tags
+  freeform_tags = var.freeform_tags
 }
 
 # 5. Hard Free-Tier Boundary (OCI Quotas blocking paid compute, DBs, OKE, Load Balancers)

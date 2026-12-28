@@ -1,0 +1,78 @@
+name: CI Guardrails
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform-check:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/oci
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.12.0"
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive -diff
+
+      - name: Initialize Terraform (no backend)
+        run: terraform init -backend=false -input=false
+
+      - name: Validate Terraform configuration
+        run: terraform validate
+
+  guardrails:
+    name: Repository & Secret Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check forbidden files are not tracked
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden="$(git ls-files | grep -E '(^|/)(\.env(\..+)?|terraform\.tfvars|.*\.tfvars|backend\.hcl|.*\.tfstate(\..*)?|.*\.pem|.*\.key|id_rsa.*)$' | grep -vE '\.example$' || true)"
+          if [ -n "$forbidden" ]; then
+            echo "::error::Forbidden secret/state files are tracked in git:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+      - name: Verify Python helper scripts compile
+        shell: bash
+        run: python -m py_compile scripts/*.py
+
+      - name: Verify Vault secret definitions keep ignore_changes
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          security_tf = Path("terraform/oci/modules/security/main.tf").read_text(encoding="utf-8")
+          if "ignore_changes" not in security_tf or "secret_content" not in security_tf:
+              raise SystemExit("ERROR: security module must keep ignore_changes = [secret_content] on vault secrets.")
+          print("OK: ignore_changes = [secret_content] present in security module.")
+          PY

@@ -1,0 +1,25 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: detect-private-key
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.96.3
+    hooks:
+      - id: terraform_fmt
+
+  - repo: local
+    hooks:
+      - id: block-forbidden-secret-files
+        name: Block .env, .tfvars, backend.hcl, and .tfstate files
+        language: fail
+        entry: Do not commit secret, variable, backend, or state files.
+        files: (^|/)(\.env(\..+)?|.*\.tfvars|backend\.hcl|.*\.tfstate(\..*)?|.*\.pem|.*\.key|id_rsa.*)$
+        exclude: \.example$

@@ -1,0 +1,27 @@
+name: Feature / Infrastructure Request
+description: Propose a new Always Free guardrail, module, secret script, or provider
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Goal / problem
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Always Free design
+      description: Explain how this fits baseline-only separation and Always Free limits.
+    validations:
+      required: true
+  - type: checkboxes
+    id: free_tier
+    attributes:
+      label: Free-tier confirmation
+      options:
+        - label: Verified the proposed resources are 100% Always Free / zero-cost (no trial-only or paid tiers).
+          required: true
+        - label: Confirmed workload compute/storage stays in its respective application repository.
+          required: true
