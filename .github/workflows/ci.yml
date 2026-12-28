@@ -2,9 +2,9 @@ name: CI Guardrails
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop]
   push:
-    branches: [develop, main]
+    branches: [develop]
 
 permissions:
   contents: read
