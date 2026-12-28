@@ -58,6 +58,9 @@ module "security" {
     free-zerodha-env = {
       description = "Application .env secrets for Zerodha trading VM."
     }
+    free-zerodha-kite-password = {
+      description = "Zerodha Kite password for kite-cli Telegram /login_cli authentication."
+    }
     free-n8n-scraper-api-key = {
       description = "ScraperAPI key for n8n."
     }
