@@ -34,13 +34,21 @@ resource "oci_limits_quota" "always_free_boundary" {
     "set compute-core quota 'standard-a1-core-count' to 2 in tenancy",
     "set compute-core quota 'standard-a1-core-regional-count' to 2 in tenancy",
 
-    # Cap block storage to Always Free 200 GB
+    # Cap block storage and object storage to Always Free limits (200 GB / 20 GB)
     "set block-storage quota total-storage-gb to 200 in tenancy",
+    "set object-storage quota storage-bytes to 20000000000 in tenancy",
 
-    # Block paid networking & managed services
+    # Block paid HSM-backed vaults while allowing Always Free standard virtual vaults
+    "set kms quota virtual-private-vault-count to 0 in tenancy",
+
+    # Block paid networking, storage, messaging, and managed services
     "zero load-balancer quotas in tenancy",
     "zero database quotas in tenancy",
     "zero container-engine quotas in tenancy",
+    "zero filesystem quotas in tenancy",
+    "zero streaming quotas in tenancy",
+    "zero nosql quotas in tenancy",
+    "zero email-delivery quotas in tenancy",
   ]
 }
 

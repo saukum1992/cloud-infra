@@ -35,7 +35,25 @@ variable "alert_email" {
 variable "threshold_percentage" {
   type        = number
   default     = 50
-  description = "Percentage of monthly budget at which to trigger an actual-spend alert."
+  description = "Percentage of monthly budget at which to trigger the primary actual-spend alert."
+}
+
+variable "early_threshold_percentage" {
+  type        = number
+  default     = 10
+  description = "Percentage of monthly budget at which to trigger an early actual-spend alert."
+}
+
+variable "critical_threshold_percentage" {
+  type        = number
+  default     = 90
+  description = "Percentage of monthly budget at which to trigger a critical actual-spend alert."
+}
+
+variable "forecast_threshold_percentage" {
+  type        = number
+  default     = 80
+  description = "Percentage of monthly budget at which to trigger a forecasted-spend alert."
 }
 
 variable "freeform_tags" {
@@ -61,6 +79,18 @@ resource "oci_budget_budget" "cost_guard" {
   freeform_tags  = var.freeform_tags
 }
 
+resource "oci_budget_alert_rule" "actual_spend_early" {
+  count          = local.enabled ? 1 : 0
+  budget_id      = oci_budget_budget.cost_guard[0].id
+  threshold      = var.early_threshold_percentage
+  threshold_type = "PERCENTAGE"
+  type           = "ACTUAL"
+  recipients     = trimspace(var.alert_email)
+  display_name   = "${var.name_prefix}-actual-spend-${var.early_threshold_percentage}pct"
+  message        = "Early warning: Always Free budget reached ${var.early_threshold_percentage}% actual spend. Inspect OCI Cost Analysis immediately."
+  freeform_tags  = var.freeform_tags
+}
+
 resource "oci_budget_alert_rule" "actual_spend" {
   count          = local.enabled ? 1 : 0
   budget_id      = oci_budget_budget.cost_guard[0].id
@@ -69,6 +99,30 @@ resource "oci_budget_alert_rule" "actual_spend" {
   type           = "ACTUAL"
   recipients     = trimspace(var.alert_email)
   display_name   = "${var.name_prefix}-actual-spend-${var.threshold_percentage}pct"
+  freeform_tags  = var.freeform_tags
+}
+
+resource "oci_budget_alert_rule" "actual_spend_critical" {
+  count          = local.enabled ? 1 : 0
+  budget_id      = oci_budget_budget.cost_guard[0].id
+  threshold      = var.critical_threshold_percentage
+  threshold_type = "PERCENTAGE"
+  type           = "ACTUAL"
+  recipients     = trimspace(var.alert_email)
+  display_name   = "${var.name_prefix}-actual-spend-${var.critical_threshold_percentage}pct"
+  message        = "Critical: Always Free budget reached ${var.critical_threshold_percentage}% actual spend. Stop or remove non-free resources immediately."
+  freeform_tags  = var.freeform_tags
+}
+
+resource "oci_budget_alert_rule" "forecast_spend" {
+  count          = local.enabled ? 1 : 0
+  budget_id      = oci_budget_budget.cost_guard[0].id
+  threshold      = var.forecast_threshold_percentage
+  threshold_type = "PERCENTAGE"
+  type           = "FORECAST"
+  recipients     = trimspace(var.alert_email)
+  display_name   = "${var.name_prefix}-forecast-spend-${var.forecast_threshold_percentage}pct"
+  message        = "Forecast warning: projected monthly spend reached ${var.forecast_threshold_percentage}% of the Always Free budget."
   freeform_tags  = var.freeform_tags
 }
 
