@@ -85,6 +85,9 @@ module "security" {
     free-openclaw-telegram-bot-token = {
       description = "Telegram bot token for openclaw."
     }
+    free-ollama-tailscale-auth-key = {
+      description = "Tailscale auth key for ollama."
+    }
   }
   freeform_tags = var.freeform_tags
 }
